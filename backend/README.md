@@ -219,4 +219,12 @@ Track core feature work with this list:
 - [ ] Add unit tests for RBAC
 - [ ] Add a sample protected route (e.g., `/projects`) using RBAC
 
+### Health API Checklist
+
+- [ ] Add `/healthz` handler in `internal/http` that returns app + DB status
+- [ ] Wire the handler into the router so load balancers can probe it
+- [ ] Expose database connectivity in the response (e.g., `{ "db":"ok" }`)
+- [ ] Cover the handler with a lightweight unit test
+- [ ] Document the endpoint in this README and/or API docs
+
 This backend is a training ground. It is perfectly fine to refactor aggressively as your understanding improves.
