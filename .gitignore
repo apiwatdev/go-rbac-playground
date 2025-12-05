@@ -1,0 +1,24 @@
+# General
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+dist/
+build/
+tmp/
+
+# Go / Backend
+backend/.env
+backend/.env.local
+backend/.env.*.local
+!backend/.env.example
+backend/bin/
+backend/tmp/
+
+# Node / Frontend
+fronted/node_modules/
+fronted/.next/
+fronted/out/
+fronted/npm-debug.log
