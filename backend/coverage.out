@@ -1,0 +1,9 @@
+mode: set
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:16.64,18.2 1 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:25.59,32.24 5 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:32.24,33.54 1 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:33.54,36.4 2 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:36.9,38.4 1 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:39.8,41.3 1 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/health_handler.go:43.2,46.4 1 1
+github.com/apiwatdev/go-rbac-playground/backend/internal/http/router.go:9.45,15.2 3 0
