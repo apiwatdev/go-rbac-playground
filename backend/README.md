@@ -211,7 +211,7 @@ Track core feature work with this list:
 - [ ] Implement `GoogleVerifier` (using `go-oidc`)
 - [ ] Implement `JWTSigner` (issue and parse application JWTs)
 - [ ] Design `User` model and create `UserRepository` backed by GORM
-- [ ] Set up PostgreSQL locally (Docker) and ensure migrations run on startup
+- [x] Set up PostgreSQL locally (Docker) and ensure migrations run on startup
 - [ ] Implement `UserService.FindOrCreateFromGoogle`
 - [ ] Implement `POST /auth/google` handler
 - [ ] Implement `AuthMiddleware` (JWT-based)
@@ -219,12 +219,19 @@ Track core feature work with this list:
 - [ ] Add unit tests for RBAC
 - [ ] Add a sample protected route (e.g., `/projects`) using RBAC
 
+### Auth API Checklist
+
+- [ ] Implement `POST /auth/google` to exchange Google ID Token for app JWT
+- [ ] Implement refresh token endpoint / logic (e.g., `POST /auth/refresh`)
+- [ ] Implement logout-all endpoint that revokes/invalidates refresh tokens or sessions
+- [ ] Document the auth endpoints and token lifetimes
+
 ### Health API Checklist
 
 - [x] Add `/healthz` handler in `internal/http` that returns app + DB status
 - [x] Wire the handler into the router so load balancers can probe it
 - [x] Expose database connectivity in the response (e.g., `{ "db":"ok" }`)
 - [x] Cover the handler with a lightweight unit test
-- [ ] Document the endpoint in this README and/or API docs
+- [x] Document the endpoint in this README and/or API docs
 
 This backend is a training ground. It is perfectly fine to refactor aggressively as your understanding improves.

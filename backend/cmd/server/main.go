@@ -7,6 +7,8 @@ import (
 	"github.com/apiwatdev/go-rbac-playground/backend/internal/config"
 	dbx "github.com/apiwatdev/go-rbac-playground/backend/internal/db"
 	httpx "github.com/apiwatdev/go-rbac-playground/backend/internal/http"
+	repositoryx "github.com/apiwatdev/go-rbac-playground/backend/internal/repository"
+	servicex "github.com/apiwatdev/go-rbac-playground/backend/internal/service"
 )
 
 func main() {
@@ -21,13 +23,22 @@ func main() {
 		log.Fatalf("failed to connect to database: %v", err)
 	}
 
+	if cfg.Env == "dev" {
+		if err := dbx.AutoMigrate(db); err != nil {
+			log.Fatalf("auto-migrate failed: %v", err)
+		}
+	}
+
 	dbChecker, err := dbx.NewGormHealthCheck(db)
 	if err != nil {
 		log.Fatalf("failed to create database health check: %v", err)
 	}
 
+	userRepo := repositoryx.NewGormUserRepository(db)
+	userService := servicex.NewUserService(userRepo)
 	r := httpx.NewRouter(httpx.RouterDeps{
 		HealthHandler: httpx.NewHealthHandler(dbChecker),
+		AuthHandler:   httpx.NewAuthHandler(userService),
 	})
 	log.Println("env:", cfg.Env, "port:", cfg.Port)
 
