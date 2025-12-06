@@ -226,6 +226,12 @@ Track core feature work with this list:
 - [ ] Implement logout-all endpoint that revokes/invalidates refresh tokens or sessions
 - [ ] Document the auth endpoints and token lifetimes
 
+### Email & Password Auth Checklist
+
+- [ ] Implement `POST /auth/register` for email/password signups (hash passwords, validate input)
+- [ ] Implement `POST /auth/login` that verifies email/password and issues access + refresh tokens
+- [ ] Implement `POST /auth/refresh` for the email/password flow (rotate tokens, revoke on logout)
+
 ### Health API Checklist
 
 - [x] Add `/healthz` handler in `internal/http` that returns app + DB status
