@@ -12,10 +12,13 @@ type User struct {
 	UpdatedAt time.Time      `gorm:"autoUpdateTime"`
 	DeletedAt gorm.DeletedAt `gorm:"index"`
 
-	Email      string `gorm:"size:255;uniqueIndex; not null"`
-	Name       string `gorm:"size:255; not null"`
-	PictureURL string `gorm:"size:512; not null"`
-	Role       string `gorm:"size:32;not null;default:'member'"`
+	Email               string `gorm:"size:255;uniqueIndex; not null"`
+	PasswordHash        string `gorm:"size:255; not null"`
+	Name                string `gorm:"size:255; not null"`
+	PictureURL          string `gorm:"size:512; not null"`
+	Role                string `gorm:"size:32;not null;default:'member'"`
+	RefreshTokenVersion uint   `gorm:"not null;default:1"`
+	LastLoginAt         *time.Time
 }
 
 type UserIdentity struct {

@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/apiwatdev/go-rbac-playground/backend/internal/auth"
 	"github.com/apiwatdev/go-rbac-playground/backend/internal/config"
 	dbx "github.com/apiwatdev/go-rbac-playground/backend/internal/db"
 	httpx "github.com/apiwatdev/go-rbac-playground/backend/internal/http"
@@ -36,9 +37,10 @@ func main() {
 
 	userRepo := repositoryx.NewGormUserRepository(db)
 	userService := servicex.NewUserService(userRepo)
+	authSigner := auth.NewJWTSigner(cfg.JWTSecret)
 	r := httpx.NewRouter(httpx.RouterDeps{
 		HealthHandler: httpx.NewHealthHandler(dbChecker),
-		AuthHandler:   httpx.NewAuthHandler(userService),
+		AuthHandler:   httpx.NewAuthHandler(userService, authSigner),
 	})
 	log.Println("env:", cfg.Env, "port:", cfg.Port)
 

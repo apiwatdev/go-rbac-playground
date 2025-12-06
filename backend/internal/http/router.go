@@ -13,6 +13,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 	r.GET("/healthz", deps.HealthHandler.HandleHealthCheck)
 
 	r.POST("/auth/google", deps.AuthHandler.GoogleLogin)
+	r.POST("/auth/login", deps.AuthHandler.Login)
 
 	return r
 }
