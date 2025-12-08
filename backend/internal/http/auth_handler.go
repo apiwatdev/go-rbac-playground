@@ -30,6 +30,10 @@ type registerRequest struct {
 	Name     string `json:"name"`
 }
 
+type refreshRequest struct {
+	RefreshToken string `json:"refreshToken" binding:"required"`
+}
+
 func NewAuthHandler(userService *service.UserService, jwtSigner *auth.JWTSigner) *AuthHandler {
 	return &AuthHandler{userService: userService, jwtSigner: jwtSigner}
 }
@@ -109,4 +113,41 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		RefreshToken: refresh,
 	})
 
+}
+
+func (h *AuthHandler) Refresh(c *gin.Context) {
+	var req refreshRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	claims, err := h.jwtSigner.ParseRefresh(req.RefreshToken)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid refresh token"})
+		return
+	}
+
+	ctx := c.Request.Context()
+
+	user, err := h.userService.FindByID(ctx, uint(claims.UserID))
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "user not found"})
+		return
+	}
+
+	if user.RefreshTokenVersion != claims.TokenVersion {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "token has been revoked"})
+		return
+	}
+
+	newAccess, err := h.jwtSigner.SignAcess(user)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to generate access token"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"accessToken": newAccess,
+	})
 }

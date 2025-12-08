@@ -228,9 +228,9 @@ Track core feature work with this list:
 
 ### Email & Password Auth Checklist
 
-- [ ] Implement `POST /auth/register` for email/password signups (hash passwords, validate input)
-- [ ] Implement `POST /auth/login` that verifies email/password and issues access + refresh tokens
-- [ ] Implement `POST /auth/refresh` for the email/password flow (rotate tokens, revoke on logout)
+- [x] Implement `POST /auth/register` for email/password signups (hash passwords, validate input)
+- [x] Implement `POST /auth/login` that verifies email/password and issues access + refresh tokens
+- [x] Implement `POST /auth/refresh` for the email/password flow (rotate tokens, revoke on logout)
 
 ### Health API Checklist
 

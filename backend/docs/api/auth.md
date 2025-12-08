@@ -73,7 +73,7 @@ curl -X POST http://localhost:8080/auth/login \
 
 ### POST /auth/refresh
 
-Rotates tokens using a valid refresh token. Endpoint TBD in code, but the API contract is planned as:
+Rotates tokens using a valid refresh token.
 
 **cURL**
 
@@ -85,6 +85,8 @@ curl -X POST http://localhost:8080/auth/refresh \
   }'
 ```
 
+**Request body**
+
 ```json
 {
   "refreshToken": "<jwt>"
@@ -93,8 +95,16 @@ curl -X POST http://localhost:8080/auth/refresh \
 
 **Responses**
 
-- `200 OK` – Returns a newly issued access token (and optionally a rotated refresh token).
+- `200 OK` – Returns a newly issued access token.
 - `401 Unauthorized` – Refresh token expired or revoked.
+
+**Response body**
+
+```json
+{
+  "accessToken": "<jwt>"
+}
+```
 
 ### POST /auth/google
 
