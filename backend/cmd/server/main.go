@@ -39,8 +39,10 @@ func main() {
 	userService := servicex.NewUserService(userRepo)
 	authSigner := auth.NewJWTSigner(cfg.JWTSecret)
 	r := httpx.NewRouter(httpx.RouterDeps{
+		JwtSigner:     authSigner,
 		HealthHandler: httpx.NewHealthHandler(dbChecker),
 		AuthHandler:   httpx.NewAuthHandler(userService, authSigner),
+		UserHandler:   httpx.NewUserHandler(userService),
 	})
 	log.Println("env:", cfg.Env, "port:", cfg.Port)
 

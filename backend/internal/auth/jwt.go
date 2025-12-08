@@ -7,6 +7,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
+const AccessClaimsKey = "accessClaims"
+
 type AccessClaims struct {
 	UserID uint   `json:"uid"`
 	Email  string `json:"email"`
